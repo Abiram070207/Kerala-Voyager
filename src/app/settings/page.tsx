@@ -171,7 +171,7 @@ export default function SettingsPage() {
                 </div>
                 <div className="flex items-center space-x-2">
                     <RadioGroupItem value="dark" id="dark" />
-                    <Label htmlFor="dark">Dark</_Label>
+                    <Label htmlFor="dark">Dark</Label>
                 </div>
                  <div className="flex items-center space-x-2">
                     <RadioGroupItem value="system" id="system" />
