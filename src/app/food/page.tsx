@@ -1,3 +1,4 @@
+
 "use client";
 
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
@@ -17,6 +18,7 @@ import {
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { generateRecipe } from '@/ai/flows/ai-recipe-generator';
 import { Skeleton } from '@/components/ui/skeleton';
+import Image from 'next/image';
 
 
 const famousFoodsToShow = [
@@ -118,6 +120,15 @@ export default function FoodPage() {
                 className="h-full"
             >
                 <Card className="h-full overflow-hidden group w-full flex flex-col">
+                <div className="relative h-48 w-full">
+                    <Image
+                        src={food.imageUrl}
+                        alt={food.description}
+                        fill
+                        style={{objectFit: 'cover'}}
+                        data-ai-hint={food.imageHint}
+                    />
+                </div>
                 <CardContent className="p-6 flex-grow flex flex-col justify-between">
                     <div>
                         <CardTitle className="text-xl font-headline mb-2">
@@ -144,7 +155,15 @@ export default function FoodPage() {
                 {deliveryPlatforms.map((platform) => (
                     <Link href={deliveryPlatformLinks[platform.id]} target="_blank" rel="noopener noreferrer" key={platform.id} className="h-full flex">
                         <Card className="h-full overflow-hidden group w-full hover:shadow-xl transition-shadow duration-300">
-                            <CardContent className="p-6">
+                           <div className="relative h-32 w-full">
+                                <Image
+                                    src={platform.imageUrl}
+                                    alt={platform.description}
+                                    fill
+                                    style={{objectFit: 'contain', padding: '1rem'}}
+                                />
+                           </div>
+                            <CardContent className="p-6 pt-0">
                                 <CardTitle className="text-xl font-headline mb-2 flex items-center">
                                     {platform.id.replace(/-/g, ' ').replace(/\b\w/g, l => l.toUpperCase())}
                                 </CardTitle>

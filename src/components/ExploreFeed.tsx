@@ -12,6 +12,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } f
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { Skeleton } from '@/components/ui/skeleton';
 import { askKeralaTravelAssistant } from '@/ai/flows/ai-travel-assistant';
+import Image from 'next/image';
 
 const attractionsToShow = [
   'kerala-backwaters',
@@ -19,11 +20,6 @@ const attractionsToShow = [
   'fort-kochi',
   'thekkady',
   'marari-beach',
-  'varkala-cliff',
-  'wayanad-chembra-peak',
-  'athirapally-falls',
-  'jatayu-earth-center',
-  'bekal-fort',
 ];
 
 export function ExploreFeed() {
@@ -78,6 +74,15 @@ export function ExploreFeed() {
               transition={{ duration: 0.5, delay: index * 0.1 }}
             >
               <Card className="overflow-hidden h-full flex flex-col group hover:shadow-xl transition-shadow duration-300">
+                <div className="relative h-40 w-full">
+                  <Image
+                    src={attraction.imageUrl}
+                    alt={attraction.description}
+                    fill
+                    style={{objectFit: 'cover'}}
+                    data-ai-hint={attraction.imageHint}
+                  />
+                </div>
                 <CardContent className="p-4 flex-grow flex flex-col justify-between">
                   <div>
                       <CardTitle className="text-lg font-headline leading-tight mb-1">

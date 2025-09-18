@@ -1,9 +1,11 @@
+
 "use client";
 
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { motion } from "framer-motion";
 import Link from 'next/link';
+import Image from 'next/image';
 
 const accommodationToShow = [
   'luxury-resort-kumarakom',
@@ -83,6 +85,15 @@ export default function AccommodationPage() {
             >
                 <Link href={data.bookingLink} target="_blank" rel="noopener noreferrer" className="h-full flex">
                     <Card className="h-full overflow-hidden group w-full hover:shadow-xl transition-shadow duration-300">
+                    <div className="relative h-56 w-full">
+                        <Image
+                            src={accommodation.imageUrl}
+                            alt={accommodation.description}
+                            fill
+                            style={{objectFit: 'cover'}}
+                            data-ai-hint={accommodation.imageHint}
+                        />
+                    </div>
                     <CardContent className="p-6">
                         <CardTitle className="text-xl font-headline mb-2">
                         {data.title}

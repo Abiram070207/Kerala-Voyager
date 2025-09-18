@@ -1,9 +1,11 @@
+
 "use client";
 
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { ContextAwareHelper } from '@/components/ContextAwareHelper';
 import { motion } from "framer-motion";
+import Image from 'next/image';
 
 const attractionsToShow = [
   'kerala-backwaters',
@@ -55,6 +57,15 @@ export default function AttractionsPage() {
             transition={{ duration: 0.5, delay: index * 0.1 }}
           >
             <Card className="h-full overflow-hidden group">
+               <div className="relative h-56 w-full">
+                <Image
+                  src={attraction.imageUrl}
+                  alt={attraction.description}
+                  fill
+                  style={{objectFit: 'cover'}}
+                  data-ai-hint={attraction.imageHint}
+                />
+              </div>
               <CardContent className="p-6">
                 <CardTitle className="text-xl font-headline mb-2">
                   {attraction.id.replace(/-/g, ' ').replace(/\b\w/g, l => l.toUpperCase())}
