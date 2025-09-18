@@ -79,7 +79,7 @@ export default function TransportPage() {
     const to = data.to.toLowerCase().trim();
 
     const foundRoute = transportRoutes.find(
-      route => route.from.toLowerCase() === from && route.to.toLowerCase() === to
+      route => route.from.toLowerCase().includes(from) && route.to.toLowerCase().includes(to)
     );
     
     if (foundRoute) {
