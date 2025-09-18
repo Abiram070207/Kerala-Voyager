@@ -1,3 +1,76 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "kerala-backwaters",
+      "description": "A traditional houseboat glides through the serene backwaters of Kerala, surrounded by lush palm trees.",
+      "imageUrl": "https://picsum.photos/seed/101/600/400",
+      "imageHint": "kerala backwaters"
+    },
+    {
+      "id": "munnar-tea-gardens",
+      "description": "Expansive, vibrant green tea plantations covering rolling hills in Munnar.",
+      "imageUrl": "https://picsum.photos/seed/102/600/400",
+      "imageHint": "tea plantation"
+    },
+    {
+      "id": "fort-kochi",
+      "description": "Iconic Chinese fishing nets silhouetted against a colorful sunset sky in Fort Kochi.",
+      "imageUrl": "https://picsum.photos/seed/103/600/400",
+      "imageHint": "chinese fishing"
+    },
+    {
+      "id": "thekkady",
+      "description": "An elephant walking near a lake in the Periyar National Park, Thekkady.",
+      "imageUrl": "https://picsum.photos/seed/104/600/400",
+      "imageHint": "elephant wildlife"
+    },
+    {
+      "id": "marari-beach",
+      "description": "A pristine sandy beach with coconut trees and a calm blue sea at Marari Beach.",
+      "imageUrl": "https://picsum.photos/seed/105/600/400",
+      "imageHint": "beach sunset"
+    },
+    {
+      "id": "hotel-generic",
+      "description": "A modern and luxurious hotel room with a view of the ocean.",
+      "imageUrl": "https://picsum.photos/seed/201/600/400",
+      "imageHint": "hotel room"
+    },
+    {
+      "id": "homestay-generic",
+      "description": "A cozy and welcoming homestay with traditional Kerala architecture.",
+      "imageUrl": "https://picsum.photos/seed/202/600/400",
+      "imageHint": "traditional house"
+    },
+    {
+      "id": "bus-kerala",
+      "description": "A colorful local bus navigating a winding road in Kerala.",
+      "imageUrl": "https://picsum.photos/seed/301/600/400",
+      "imageHint": "public bus"
+    },
+    {
+      "id": "train-kerala",
+      "description": "A train passing through a scenic landscape with lush greenery in Kerala.",
+      "imageUrl": "https://picsum.photos/seed/302/600/400",
+      "imageHint": "train journey"
+    },
+    {
+      "id": "kerala-food",
+      "description": "A traditional Kerala Sadhya meal served on a banana leaf with various dishes.",
+      "imageUrl": "https://picsum.photos/seed/401/600/400",
+      "imageHint": "indian food"
+    },
+    {
+      "id": "disaster-alert",
+      "description": "A weather map showing a storm approaching the coastline.",
+      "imageUrl": "https://picsum.photos/seed/501/600/400",
+      "imageHint": "weather storm"
+    },
+    {
+      "id": "tourism-news",
+      "description": "A collage of festival and event images from Kerala.",
+      "imageUrl": "https://picsum.photos/seed/601/600/400",
+      "imageHint": "cultural festival"
+    }
+  ]
 }

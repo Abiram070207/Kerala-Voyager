@@ -1,0 +1,62 @@
+"use client";
+
+import React, { useState, useEffect } from 'react';
+import { Sun, Cloud, CloudRain, CloudSnow, Wind } from 'lucide-react';
+import { Card, CardContent } from "@/components/ui/card";
+import { Skeleton } from "@/components/ui/skeleton";
+
+const weatherIcons: { [key: string]: React.ReactNode } = {
+  'Clear': <Sun className="h-6 w-6 text-accent" />,
+  'Clouds': <Cloud className="h-6 w-6 text-muted-foreground" />,
+  'Rain': <CloudRain className="h-6 w-6 text-blue-400" />,
+  'Snow': <CloudSnow className="h-6 w-6 text-blue-200" />,
+  'Windy': <Wind className="h-6 w-6 text-gray-500" />,
+};
+
+export function WeatherWidget() {
+  const [weather, setWeather] = useState<{ temp: number; city: string; description: string; } | null>(null);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const fetchWeather = async () => {
+      // In a real app, you would use navigator.geolocation and a weather API
+      // For now, we simulate a fetch
+      setLoading(true);
+      await new Promise(resolve => setTimeout(resolve, 1500));
+      setWeather({
+        temp: 28,
+        city: 'Kochi',
+        description: 'Clear',
+      });
+      setLoading(false);
+    };
+
+    fetchWeather();
+  }, []);
+
+  if (loading) {
+    return (
+      <div className="flex items-center space-x-4">
+        <Skeleton className="h-10 w-10 rounded-full" />
+        <div className="space-y-2">
+          <Skeleton className="h-4 w-[100px]" />
+          <Skeleton className="h-4 w-[80px]" />
+        </div>
+      </div>
+    );
+  }
+  
+  if (!weather) return null;
+
+  return (
+    <Card className="bg-card/80 backdrop-blur-sm border-none shadow-md">
+      <CardContent className="p-3 flex items-center gap-3">
+        {weatherIcons[weather.description] || weatherIcons['Clear']}
+        <div>
+          <p className="font-bold text-lg font-headline">{weather.temp}°C in {weather.city}</p>
+          <p className="text-sm text-muted-foreground">{weather.description}</p>
+        </div>
+      </CardContent>
+    </Card>
+  );
+}
