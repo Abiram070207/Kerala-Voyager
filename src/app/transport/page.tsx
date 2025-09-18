@@ -1,6 +1,6 @@
 "use client"
 
-import React from 'react';
+import React, { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
@@ -10,12 +10,13 @@ import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '
 import { Input } from '@/components/ui/input';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { Calendar } from '@/components/ui/calendar';
-import { CalendarIcon, Car, ArrowRight, Bike } from 'lucide-react';
+import { CalendarIcon, Car, ArrowRight, Bike, Clock, Milestone, Bus, Train as TrainIcon } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { format } from 'date-fns';
 import Image from 'next/image';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import Link from 'next/link';
+import { transportRoutes, RouteInfo } from '@/lib/transport-routes';
 
 const transportSearchSchema = z.object({
   from: z.string().min(1, "Please enter a starting location."),
@@ -33,8 +34,36 @@ const quickTransportToShow = [
     'rapido-kerala',
 ];
 
+const bookingServicesToShow = [
+    'redbus',
+    'abhibus',
+    'confirmtkt',
+    'irctc',
+    'ksrtc-kerala'
+];
+
+const bookingServiceLinks: { [key: string]: string } = {
+    'redbus': 'https://www.redbus.in/',
+    'abhibus': 'https://www.abhibus.com/',
+    'confirmtkt': 'https://www.confirmtkt.com/',
+    'irctc': 'https://www.irctc.co.in/nget/train-search',
+    'ksrtc-kerala': 'https://www.keralartc.com/main.html'
+};
+
+const bookingServiceIcons: { [key: string]: React.ElementType } = {
+    'redbus': Bus,
+    'abhibus': Bus,
+    'confirmtkt': TrainIcon,
+    'irctc': TrainIcon,
+    'ksrtc-kerala': Bus
+};
+
+
 export default function TransportPage() {
     const quickTransportOptions = PlaceHolderImages.filter(p => quickTransportToShow.includes(p.id));
+    const bookingServices = PlaceHolderImages.filter(p => bookingServicesToShow.includes(p.id));
+    const [searchResult, setSearchResult] = useState<RouteInfo | null>(null);
+    const [noRouteFound, setNoRouteFound] = useState(false);
 
   const form = useForm<TransportSearchFormValues>({
     resolver: zodResolver(transportSearchSchema),
@@ -46,10 +75,20 @@ export default function TransportPage() {
   });
 
   function onSubmit(data: TransportSearchFormValues) {
-    // This is where search logic would be implemented in a real app.
-    // For now, we can just log the data.
-    console.log(data);
-    alert(`Searching for transport from ${data.from} to ${data.to} on ${format(data.date, "PPP")}. \n(Feature in development)`);
+    const from = data.from.toLowerCase().trim();
+    const to = data.to.toLowerCase().trim();
+
+    const foundRoute = transportRoutes.find(
+      route => route.from.toLowerCase() === from && route.to.toLowerCase() === to
+    );
+    
+    if (foundRoute) {
+        setSearchResult(foundRoute);
+        setNoRouteFound(false);
+    } else {
+        setSearchResult(null);
+        setNoRouteFound(true);
+    }
   }
 
   return (
@@ -80,7 +119,7 @@ export default function TransportPage() {
                       <FormItem>
                         <FormLabel>From</FormLabel>
                         <FormControl>
-                          <Input placeholder="e.g., Kochi" {...field} />
+                          <Input placeholder="e.g., Fort Kochi" {...field} />
                         </FormControl>
                         <FormMessage />
                       </FormItem>
@@ -115,7 +154,7 @@ export default function TransportPage() {
                                 <Button
                                     variant={"outline"}
                                     className={cn(
-                                    "pl-3 text-left font-normal w-full",
+                                    "pl-3 text-left font-normal w-full justify-start",
                                     !field.value && "text-muted-foreground"
                                     )}
                                 >
@@ -151,12 +190,73 @@ export default function TransportPage() {
           </Form>
         </CardContent>
       </Card>
+      
+      {searchResult && (
+        <Card className="mb-8">
+          <CardHeader>
+            <CardTitle>Your Route: {searchResult.from} to {searchResult.to}</CardTitle>
+            <div className="flex items-center gap-8 text-muted-foreground pt-2">
+                <div className="flex items-center gap-2">
+                    <Milestone />
+                    <span>{searchResult.distance}</span>
+                </div>
+                <div className="flex items-center gap-2">
+                    <Clock />
+                    <span>{searchResult.duration}</span>
+                </div>
+            </div>
+          </CardHeader>
+          <CardContent>
+             <h3 className="font-headline text-lg font-semibold mb-4">Book Your Tickets</h3>
+             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                {bookingServices.map((service) => {
+                    const Icon = bookingServiceIcons[service.id];
+                    return (
+                        <Link href={bookingServiceLinks[service.id]} target="_blank" rel="noopener noreferrer" key={service.id} className="h-full flex">
+                             <Card className="h-full overflow-hidden group w-full hover:shadow-lg transition-shadow duration-300">
+                                <CardContent className="p-4 flex items-center gap-4">
+                                     <div className="relative h-16 w-16">
+                                        <Image
+                                            src={service.imageUrl}
+                                            alt={service.description}
+                                            fill
+                                            className="object-contain"
+                                            data-ai-hint={service.imageHint}
+                                        />
+                                    </div>
+                                    <div>
+                                        <CardTitle className="text-md font-headline mb-1 flex items-center">
+                                            {Icon && <Icon className="mr-2" />}
+                                            {service.id.replace(/-/g, ' ').replace(/\b\w/g, l => l.toUpperCase())}
+                                        </CardTitle>
+                                        <Button variant="link" className="p-0 h-auto text-sm">
+                                            Book Now <ArrowRight className="ml-1 h-4 w-4" />
+                                        </Button>
+                                    </div>
+                                </CardContent>
+                            </Card>
+                        </Link>
+                    )
+                })}
+            </div>
+          </CardContent>
+        </Card>
+      )}
+
+      {noRouteFound && (
+          <Card className="mb-8">
+              <CardContent className="p-6 text-center">
+                  <p className="text-muted-foreground">Sorry, we couldn't find a direct route for that search. Please try different locations.</p>
+              </CardContent>
+          </Card>
+      )}
+
 
       <div className="mt-12">
         <h2 className="text-2xl font-bold font-headline mb-4">Quick Local Travel</h2>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {quickTransportOptions.map((option) => (
-                <Link href={option.imageUrl.includes('uber') ? 'https://www.uber.com/in/en/' : option.imageUrl.includes('ola') ? 'https://www.olacabs.com/' : 'https://www.rapido.bike/'} target="_blank" rel="noopener noreferrer" key={option.id} className="h-full flex">
+                <Link href={option.id.includes('uber') ? 'https://www.uber.com/in/en/' : option.id.includes('ola') ? 'https://www.olacabs.com/' : 'https://www.rapido.bike/'} target="_blank" rel="noopener noreferrer" key={option.id} className="h-full flex">
                     <Card className="h-full overflow-hidden group w-full hover:shadow-xl transition-shadow duration-300">
                         <CardHeader className="p-0">
                             <div className="relative h-40 w-full">

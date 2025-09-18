@@ -126,6 +126,36 @@
       "description": "Get around town quickly with a convenient bike taxi from Rapido.",
       "imageUrl": "https://picsum.photos/seed/313/600/400",
       "imageHint": "scooter city"
+    },
+    {
+      "id": "redbus",
+      "description": "Redbus booking service logo.",
+      "imageUrl": "https://picsum.photos/seed/321/200/200",
+      "imageHint": "logo brand"
+    },
+    {
+      "id": "abhibus",
+      "description": "AbhiBus booking service logo.",
+      "imageUrl": "https://picsum.photos/seed/322/200/200",
+      "imageHint": "logo brand"
+    },
+    {
+      "id": "confirmtkt",
+      "description": "ConfirmTkt booking service logo.",
+      "imageUrl": "https://picsum.photos/seed/323/200/200",
+      "imageHint": "logo brand"
+    },
+    {
+      "id": "irctc",
+      "description": "IRCTC booking service logo.",
+      "imageUrl": "https://picsum.photos/seed/324/200/200",
+      "imageHint": "logo brand"
+    },
+    {
+      "id": "ksrtc-kerala",
+      "description": "KSRTC Kerala booking service logo.",
+      "imageUrl": "https://picsum.photos/seed/325/200/200",
+      "imageHint": "logo brand"
     }
   ]
 }
