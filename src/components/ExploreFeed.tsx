@@ -57,9 +57,11 @@ export function ExploreFeed() {
                         {attraction.description}
                     </CardDescription>
                 </div>
-                 <Button variant="link" className="p-0 h-auto self-start mt-2">
-                    Learn More <ArrowRight className="ml-1 h-4 w-4" />
-                 </Button>
+                 <Link href={`https://en.wikipedia.org/wiki/${attraction.id.replace(/-/g, '_')}`} target="_blank" rel="noopener noreferrer" className="self-start mt-2">
+                    <Button variant="link" className="p-0 h-auto">
+                        Learn More <ArrowRight className="ml-1 h-4 w-4" />
+                    </Button>
+                 </Link>
               </CardContent>
             </Card>
           </motion.div>
