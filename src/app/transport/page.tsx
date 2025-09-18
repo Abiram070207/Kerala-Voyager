@@ -10,7 +10,7 @@ import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '
 import { Input } from '@/components/ui/input';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { Calendar } from '@/components/ui/calendar';
-import { CalendarIcon, Car, ArrowRight, Motorcycle } from 'lucide-react';
+import { CalendarIcon, Car, ArrowRight, Bike } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { format } from 'date-fns';
 import Image from 'next/image';
@@ -171,7 +171,7 @@ export default function TransportPage() {
                         </CardHeader>
                         <CardContent className="p-4">
                             <CardTitle className="text-xl font-headline mb-2 flex items-center">
-                                {option.id.includes('rapido') ? <Motorcycle className="mr-2"/> : <Car className="mr-2"/>}
+                                {option.id.includes('rapido') ? <Bike className="mr-2"/> : <Car className="mr-2"/>}
                                 {option.id.replace(/-/g, ' ').replace('kerala', '').replace(/\b\w/g, l => l.toUpperCase())}
                             </CardTitle>
                             <CardDescription className="text-sm">
