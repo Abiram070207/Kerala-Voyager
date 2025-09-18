@@ -11,7 +11,6 @@ import { Switch } from '@/components/ui/switch';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { toast } from '@/hooks/use-toast';
 import { Label } from '@/components/ui/label';
-import { Separator } from '@/components/ui/separator';
 
 const profileFormSchema = z.object({
   name: z.string().min(2, 'Name must be at least 2 characters.'),
@@ -19,6 +18,14 @@ const profileFormSchema = z.object({
 });
 
 type ProfileFormValues = z.infer<typeof profileFormSchema>;
+
+const notificationsFormSchema = z.object({
+  push: z.boolean(),
+  email: z.boolean(),
+  promotional: z.boolean(),
+});
+
+type NotificationsFormValues = z.infer<typeof notificationsFormSchema>;
 
 export default function SettingsPage() {
   const profileForm = useForm<ProfileFormValues>({
@@ -29,10 +36,25 @@ export default function SettingsPage() {
     },
   });
 
+  const notificationsForm = useForm<NotificationsFormValues>({
+    defaultValues: {
+      push: false,
+      email: true,
+      promotional: false,
+    },
+  });
+
   function onProfileSubmit(data: ProfileFormValues) {
     toast({
       title: 'Profile Updated',
       description: 'Your profile information has been saved.',
+    });
+  }
+
+  function onNotificationsSubmit(data: NotificationsFormValues) {
+    toast({
+      title: 'Notification Settings Updated',
+      description: 'Your notification preferences have been saved.',
     });
   }
   
@@ -121,28 +143,57 @@ export default function SettingsPage() {
           <CardTitle>Notifications</CardTitle>
           <CardDescription>Manage how you receive alerts from us.</CardDescription>
         </CardHeader>
-        <CardContent className="space-y-4">
-            <div className="flex items-center justify-between p-2 rounded-md border">
-                <div>
-                    <FormLabel>Push Notifications</FormLabel>
-                    <FormDescription>Receive real-time alerts on your device.</FormDescription>
-                </div>
-                <Switch />
-            </div>
-             <div className="flex items-center justify-between p-2 rounded-md border">
-                <div>
-                    <FormLabel>Email Notifications</FormLabel>
-                    <FormDescription>Get important updates in your inbox.</FormDescription>
-                </div>
-                <Switch defaultChecked />
-            </div>
-             <div className="flex items-center justify-between p-2 rounded-md border">
-                <div>
-                    <FormLabel>Promotional Offers</FormLabel>
-                    <FormDescription>Receive news about special deals.</FormDescription>
-                </div>
-                <Switch />
-            </div>
+        <CardContent>
+           <Form {...notificationsForm}>
+            <form onSubmit={notificationsForm.handleSubmit(onNotificationsSubmit)} className="space-y-4">
+              <FormField
+                  control={notificationsForm.control}
+                  name="push"
+                  render={({ field }) => (
+                    <FormItem className="flex items-center justify-between p-2 rounded-md border">
+                        <div>
+                            <FormLabel>Push Notifications</FormLabel>
+                            <FormDescription>Receive real-time alerts on your device.</FormDescription>
+                        </div>
+                        <FormControl>
+                            <Switch checked={field.value} onCheckedChange={field.onChange} />
+                        </FormControl>
+                    </FormItem>
+                  )}
+              />
+              <FormField
+                  control={notificationsForm.control}
+                  name="email"
+                  render={({ field }) => (
+                    <FormItem className="flex items-center justify-between p-2 rounded-md border">
+                        <div>
+                            <FormLabel>Email Notifications</FormLabel>
+                            <FormDescription>Get important updates in your inbox.</FormDescription>
+                        </div>
+                         <FormControl>
+                            <Switch checked={field.value} onCheckedChange={field.onChange} />
+                        </FormControl>
+                    </FormItem>
+                  )}
+              />
+               <FormField
+                  control={notificationsForm.control}
+                  name="promotional"
+                  render={({ field }) => (
+                    <FormItem className="flex items-center justify-between p-2 rounded-md border">
+                        <div>
+                            <FormLabel>Promotional Offers</FormLabel>
+                            <FormDescription>Receive news about special deals.</FormDescription>
+                        </div>
+                         <FormControl>
+                            <Switch checked={field.value} onCheckedChange={field.onChange} />
+                        </FormControl>
+                    </FormItem>
+                  )}
+              />
+              <Button type="submit">Save Notification Settings</Button>
+            </form>
+          </Form>
         </CardContent>
       </Card>
     </div>
