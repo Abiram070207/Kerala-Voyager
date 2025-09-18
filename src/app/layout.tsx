@@ -3,6 +3,7 @@ import { AppLayout } from '@/components/AppLayout';
 import { Toaster } from "@/components/ui/toaster"
 import { AppProvider } from '@/context/AppContext';
 import './globals.css';
+import { AlertsWidget } from '@/components/AlertsWidget';
 
 export const metadata: Metadata = {
   title: 'Kerala Voyager',
@@ -27,6 +28,7 @@ export default function RootLayout({
             {children}
           </AppLayout>
           <Toaster />
+          <AlertsWidget />
         </AppProvider>
       </body>
     </html>
