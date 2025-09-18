@@ -1,17 +1,15 @@
-import Image from 'next/image';
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
+"use client";
+
+import React, { useContext } from 'react';
+import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
-import { User, Mail, Edit } from 'lucide-react';
+import { Edit } from 'lucide-react';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { AppContext } from '@/context/AppContext';
 
 export default function ProfilePage() {
-  // Placeholder data
-  const user = {
-    name: 'Alex Doe',
-    email: 'alex.doe@example.com',
-    profilePicture: 'https://picsum.photos/seed/701/200/200',
-  };
+  const { user } = useContext(AppContext);
 
   return (
     <div className="p-4 md:p-8">
@@ -25,11 +23,11 @@ export default function ProfilePage() {
           <CardDescription>{user.email}</CardDescription>
         </CardHeader>
         <CardContent className="text-center">
-            <Button asChild>
-                <Link href="/settings">
-                    <Edit className="mr-2 h-4 w-4" /> Edit Profile
-                </Link>
-            </Button>
+          <Button asChild>
+            <Link href="/settings">
+              <Edit className="mr-2 h-4 w-4" /> Edit Profile
+            </Link>
+          </Button>
         </CardContent>
       </Card>
     </div>

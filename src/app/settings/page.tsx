@@ -1,20 +1,24 @@
 "use client";
 
+import React, { useContext, useEffect, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
+import { useTheme } from 'next-themes';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage, FormDescription } from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
 import { Switch } from '@/components/ui/switch';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
-import { toast } from '@/hooks/use-toast';
+import { useToast } from '@/hooks/use-toast';
 import { Label } from '@/components/ui/label';
+import { AppContext, UserProfile } from '@/context/AppContext';
 
 const profileFormSchema = z.object({
   name: z.string().min(2, 'Name must be at least 2 characters.'),
   email: z.string().email('Please enter a valid email address.'),
+  profilePicture: z.any().optional(),
 });
 
 type ProfileFormValues = z.infer<typeof profileFormSchema>;
@@ -28,11 +32,20 @@ const notificationsFormSchema = z.object({
 type NotificationsFormValues = z.infer<typeof notificationsFormSchema>;
 
 export default function SettingsPage() {
+  const { user, setUser } = useContext(AppContext);
+  const { theme, setTheme } = useTheme();
+  const { toast } = useToast();
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
   const profileForm = useForm<ProfileFormValues>({
     resolver: zodResolver(profileFormSchema),
     defaultValues: {
-      name: 'Alex Doe',
-      email: 'alex.doe@example.com',
+      name: user.name,
+      email: user.email,
     },
   });
 
@@ -43,8 +56,30 @@ export default function SettingsPage() {
       promotional: false,
     },
   });
+  
+  useEffect(() => {
+    profileForm.reset({
+      name: user.name,
+      email: user.email,
+    });
+  }, [user, profileForm]);
+
 
   function onProfileSubmit(data: ProfileFormValues) {
+    const reader = new FileReader();
+    const file = data.profilePicture?.[0];
+    
+    let newProfile: UserProfile = { ...user, name: data.name, email: data.email };
+
+    if (file) {
+      reader.onloadend = () => {
+        setUser({ ...newProfile, profilePicture: reader.result as string });
+      };
+      reader.readAsDataURL(file);
+    } else {
+        setUser(newProfile);
+    }
+    
     toast({
       title: 'Profile Updated',
       description: 'Your profile information has been saved.',
@@ -57,12 +92,9 @@ export default function SettingsPage() {
       description: 'Your notification preferences have been saved.',
     });
   }
-  
-  function onThemeChange(value: string) {
-     toast({
-      title: 'Theme Changed',
-      description: `Theme set to ${value}.`,
-    });
+
+  if (!mounted) {
+    return null; // Avoids hydration mismatch
   }
 
   return (
@@ -106,13 +138,20 @@ export default function SettingsPage() {
                   </FormItem>
                 )}
               />
-               <FormItem>
-                <FormLabel>Profile Picture</FormLabel>
-                <FormControl>
-                    <Input type="file" />
-                </FormControl>
-                <FormDescription>Upload a new profile image (PNG, JPG).</FormDescription>
-              </FormItem>
+               <FormField
+                control={profileForm.control}
+                name="profilePicture"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Profile Picture</FormLabel>
+                    <FormControl>
+                      <Input type="file" accept="image/png, image/jpeg" {...profileForm.register("profilePicture")} />
+                    </FormControl>
+                    <FormDescription>Upload a new profile image (PNG, JPG).</FormDescription>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
               <Button type="submit">Save Changes</Button>
             </form>
           </Form>
@@ -125,14 +164,18 @@ export default function SettingsPage() {
           <CardDescription>Customize the look and feel of the app.</CardDescription>
         </CardHeader>
         <CardContent>
-            <RadioGroup defaultValue="light" onValueChange={onThemeChange}>
+            <RadioGroup defaultValue={theme} onValueChange={(value) => setTheme(value)}>
                 <div className="flex items-center space-x-2">
                     <RadioGroupItem value="light" id="light" />
                     <Label htmlFor="light">Light</Label>
                 </div>
                 <div className="flex items-center space-x-2">
                     <RadioGroupItem value="dark" id="dark" />
-                    <Label htmlFor="dark">Dark</Label>
+                    <Label htmlFor="dark">Dark</_Label>
+                </div>
+                 <div className="flex items-center space-x-2">
+                    <RadioGroupItem value="system" id="system" />
+                    <Label htmlFor="system">System</Label>
                 </div>
             </RadioGroup>
         </CardContent>
