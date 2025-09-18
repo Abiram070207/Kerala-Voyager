@@ -4,31 +4,31 @@
     {
       "id": "kerala-backwaters",
       "description": "A traditional houseboat glides through the serene backwaters of Kerala, surrounded by lush palm trees.",
-      "imageUrl": "https://picsum.photos/seed/1/600/400",
+      "imageUrl": "https://picsum.photos/seed/10/600/400",
       "imageHint": "kerala backwaters"
     },
     {
       "id": "munnar-tea-gardens",
       "description": "Expansive, vibrant green tea plantations covering rolling hills in Munnar.",
-      "imageUrl": "https://picsum.photos/seed/2/600/400",
+      "imageUrl": "https://picsum.photos/seed/11/600/400",
       "imageHint": "tea plantation"
     },
     {
       "id": "fort-kochi",
       "description": "Iconic Chinese fishing nets silhouetted against a colorful sunset sky in Fort Kochi.",
-      "imageUrl": "https://picsum.photos/seed/3/600/400",
+      "imageUrl": "https://picsum.photos/seed/12/600/400",
       "imageHint": "chinese fishing"
     },
     {
       "id": "thekkady",
       "description": "An elephant walking near a lake in the Periyar National Park, Thekkady.",
-      "imageUrl": "https://picsum.photos/seed/4/600/400",
+      "imageUrl": "https://picsum.photos/seed/13/600/400",
       "imageHint": "elephant wildlife"
     },
     {
       "id": "marari-beach",
       "description": "A pristine sandy beach with coconut trees and a calm blue sea at Marari Beach.",
-      "imageUrl": "https://picsum.photos/seed/5/600/400",
+      "imageUrl": "https://picsum.photos/seed/14/600/400",
       "imageHint": "beach sunset"
     },
     {
@@ -108,6 +108,24 @@
       "description": "A vibrant and friendly backpacker's hostel with views of the tea hills.",
       "imageUrl": "https://picsum.photos/seed/215/600/400",
       "imageHint": "hostel interior"
+    },
+    {
+      "id": "uber-kerala",
+      "description": "Book a comfortable and reliable ride in minutes with Uber.",
+      "imageUrl": "https://picsum.photos/seed/311/600/400",
+      "imageHint": "city car"
+    },
+    {
+      "id": "ola-kerala",
+      "description": "Choose from a range of vehicles to suit your needs with Ola Cabs.",
+      "imageUrl": "https://picsum.photos/seed/312/600/400",
+      "imageHint": "taxi night"
+    },
+    {
+      "id": "rapido-kerala",
+      "description": "Get around town quickly with a convenient bike taxi from Rapido.",
+      "imageUrl": "https://picsum.photos/seed/313/600/400",
+      "imageHint": "scooter city"
     }
   ]
 }
