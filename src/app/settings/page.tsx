@@ -10,6 +10,7 @@ import { Input } from '@/components/ui/input';
 import { Switch } from '@/components/ui/switch';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { toast } from '@/hooks/use-toast';
+import { Label } from '@/components/ui/label';
 import { Separator } from '@/components/ui/separator';
 
 const profileFormSchema = z.object({
