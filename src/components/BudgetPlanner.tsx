@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState } from 'react';
@@ -23,7 +22,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
+import { Card, CardContent } from '@/components/ui/card';
 import { generateBudgetPlan } from '@/ai/flows/ai-budget-planner';
 import { Bot, Wand2 } from 'lucide-react';
 import { Skeleton } from '@/components/ui/skeleton';
@@ -34,7 +33,7 @@ const formSchema = z.object({
 
 type FormValues = z.infer<typeof formSchema>;
 
-export default function PlannerPage() {
+export function BudgetPlanner() {
   const [plan, setPlan] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(false);
 
@@ -75,19 +74,8 @@ export default function PlannerPage() {
   };
 
   return (
-    <div className="p-4 md:p-8">
-       <Card className="mb-8 bg-card/80 backdrop-blur-sm">
-        <CardHeader>
-          <CardTitle className="font-headline text-3xl">AI Budget Planner</CardTitle>
-          <CardDescription>
-            Get a personalized travel plan that matches your budget without compromising on the experience.
-          </CardDescription>
-        </CardHeader>
-      </Card>
-
-      <div className="grid md:grid-cols-2 gap-8">
-        <Card>
-          <CardContent className="p-6">
+    <div className="grid md:grid-cols-2 gap-8">
+        <div>
             <Form {...form}>
               <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
                 <FormField
@@ -118,10 +106,9 @@ export default function PlannerPage() {
                 </Button>
               </form>
             </Form>
-          </CardContent>
-        </Card>
+        </div>
         
-        <Card className="flex flex-col">
+        <Card className="flex flex-col min-h-[200px]">
           <CardContent className="p-6 flex-grow">
             {isLoading && <LoadingSkeleton />}
             {plan && (
@@ -143,7 +130,6 @@ export default function PlannerPage() {
             )}
           </CardContent>
         </Card>
-      </div>
     </div>
   );
 }
