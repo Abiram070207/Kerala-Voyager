@@ -5,7 +5,7 @@ import { useState } from 'react';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card';
 import Image from 'next/image';
 import { motion } from 'framer-motion';
-import { Dialog, DialogContent } from '@/components/ui/dialog';
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription as UiDialogDescription } from '@/components/ui/dialog';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { MapIcon } from 'lucide-react';
 
@@ -57,15 +57,23 @@ export default function MapPage() {
       </motion.div>
 
       <Dialog open={isMapOpen} onOpenChange={setIsMapOpen}>
-        <DialogContent className="max-w-4xl h-[90vh]">
-          <Image
-            src={mapImage.imageUrl}
-            alt={mapImage.description}
-            fill
-            style={{objectFit: 'contain'}}
-            data-ai-hint={mapImage.imageHint}
-            className="p-2"
-          />
+        <DialogContent className="max-w-4xl h-[90vh] flex flex-col">
+            <DialogHeader>
+                <DialogTitle className="font-headline text-2xl">Kerala Tourist Map</DialogTitle>
+                <UiDialogDescription>
+                    A detailed view of the tourist map of Kerala.
+                </UiDialogDescription>
+            </DialogHeader>
+          <div className="relative flex-grow">
+            <Image
+                src={mapImage.imageUrl}
+                alt={mapImage.description}
+                fill
+                style={{objectFit: 'contain'}}
+                data-ai-hint={mapImage.imageHint}
+                className="p-2"
+            />
+          </div>
         </DialogContent>
       </Dialog>
     </div>
