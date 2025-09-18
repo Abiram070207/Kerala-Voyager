@@ -16,8 +16,8 @@ type AppContextType = {
 };
 
 const defaultUser: UserProfile = {
-  name: 'Alex Doe',
-  email: 'alex.doe@example.com',
+  name: 'ABIRAM R',
+  email: 'abiram.r1010@gmail.com',
   profilePicture: 'https://picsum.photos/seed/701/200/200',
 };
 
