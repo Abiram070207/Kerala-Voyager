@@ -1,7 +1,5 @@
-
 "use client";
 
-import Image from 'next/image';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { ContextAwareHelper } from '@/components/ContextAwareHelper';
@@ -57,18 +55,7 @@ export default function AttractionsPage() {
             transition={{ duration: 0.5, delay: index * 0.1 }}
           >
             <Card className="h-full overflow-hidden group">
-              <CardHeader className="p-0">
-                <div className="relative h-48 w-full">
-                  <Image
-                    src={attraction.imageUrl}
-                    alt={attraction.description}
-                    fill
-                    className="object-cover transition-transform duration-300 group-hover:scale-105"
-                    data-ai-hint={attraction.imageHint}
-                  />
-                </div>
-              </CardHeader>
-              <CardContent className="p-4">
+              <CardContent className="p-6">
                 <CardTitle className="text-xl font-headline mb-2">
                   {attraction.id.replace(/-/g, ' ').replace(/\b\w/g, l => l.toUpperCase())}
                 </CardTitle>

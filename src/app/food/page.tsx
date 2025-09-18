@@ -1,7 +1,5 @@
-
 "use client";
 
-import Image from 'next/image';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
@@ -120,18 +118,7 @@ export default function FoodPage() {
                 className="h-full"
             >
                 <Card className="h-full overflow-hidden group w-full flex flex-col">
-                <CardHeader className="p-0">
-                    <div className="relative h-48 w-full">
-                    <Image
-                        src={food.imageUrl}
-                        alt={food.description}
-                        fill
-                        className="object-cover"
-                        data-ai-hint={food.imageHint}
-                    />
-                    </div>
-                </CardHeader>
-                <CardContent className="p-4 flex-grow flex flex-col justify-between">
+                <CardContent className="p-6 flex-grow flex flex-col justify-between">
                     <div>
                         <CardTitle className="text-xl font-headline mb-2">
                             {data.name}
@@ -157,18 +144,7 @@ export default function FoodPage() {
                 {deliveryPlatforms.map((platform) => (
                     <Link href={deliveryPlatformLinks[platform.id]} target="_blank" rel="noopener noreferrer" key={platform.id} className="h-full flex">
                         <Card className="h-full overflow-hidden group w-full hover:shadow-xl transition-shadow duration-300">
-                            <CardHeader className="p-0">
-                                <div className="relative h-40 w-full">
-                                    <Image
-                                        src={platform.imageUrl}
-                                        alt={platform.description}
-                                        fill
-                                        className="object-cover transition-transform duration-300 group-hover:scale-105"
-                                        data-ai-hint={platform.imageHint}
-                                    />
-                                </div>
-                            </CardHeader>
-                            <CardContent className="p-4">
+                            <CardContent className="p-6">
                                 <CardTitle className="text-xl font-headline mb-2 flex items-center">
                                     {platform.id.replace(/-/g, ' ').replace(/\b\w/g, l => l.toUpperCase())}
                                 </CardTitle>

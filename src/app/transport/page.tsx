@@ -13,10 +13,10 @@ import { Calendar } from '@/components/ui/calendar';
 import { CalendarIcon, Car, ArrowRight, Bike, Clock, Milestone, Bus, Train as TrainIcon } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { format } from 'date-fns';
-import Image from 'next/image';
-import { PlaceHolderImages } from '@/lib/placeholder-images';
 import Link from 'next/link';
 import { transportRoutes, RouteInfo } from '@/lib/transport-routes';
+import { PlaceHolderImages } from '@/lib/placeholder-images';
+
 
 const transportSearchSchema = z.object({
   from: z.string().min(1, "Please enter a starting location."),
@@ -215,15 +215,6 @@ export default function TransportPage() {
                         <Link href={bookingServiceLinks[service.id]} target="_blank" rel="noopener noreferrer" key={service.id} className="h-full flex">
                              <Card className="h-full overflow-hidden group w-full hover:shadow-lg transition-shadow duration-300">
                                 <CardContent className="p-4 flex items-center gap-4">
-                                     <div className="relative h-16 w-16">
-                                        <Image
-                                            src={service.imageUrl}
-                                            alt={service.description}
-                                            fill
-                                            className="object-contain"
-                                            data-ai-hint={service.imageHint}
-                                        />
-                                    </div>
                                     <div>
                                         <CardTitle className="text-md font-headline mb-1 flex items-center">
                                             {Icon && <Icon className="mr-2" />}
@@ -258,18 +249,7 @@ export default function TransportPage() {
             {quickTransportOptions.map((option) => (
                 <Link href={option.id.includes('uber') ? 'https://www.uber.com/in/en/' : option.id.includes('ola') ? 'https://www.olacabs.com/' : 'https://www.rapido.bike/'} target="_blank" rel="noopener noreferrer" key={option.id} className="h-full flex">
                     <Card className="h-full overflow-hidden group w-full hover:shadow-xl transition-shadow duration-300">
-                        <CardHeader className="p-0">
-                            <div className="relative h-40 w-full">
-                                <Image
-                                    src={option.imageUrl}
-                                    alt={option.description}
-                                    fill
-                                    className="object-cover transition-transform duration-300 group-hover:scale-105"
-                                    data-ai-hint={option.imageHint}
-                                />
-                            </div>
-                        </CardHeader>
-                        <CardContent className="p-4">
+                        <CardContent className="p-6">
                             <CardTitle className="text-xl font-headline mb-2 flex items-center">
                                 {option.id.includes('rapido') ? <Bike className="mr-2"/> : <Car className="mr-2"/>}
                                 {option.id.replace(/-/g, ' ').replace('kerala', '').replace(/\b\w/g, l => l.toUpperCase())}

@@ -1,7 +1,5 @@
-
 "use client";
 
-import Image from 'next/image';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { motion } from "framer-motion";
@@ -85,18 +83,7 @@ export default function AccommodationPage() {
             >
                 <Link href={data.bookingLink} target="_blank" rel="noopener noreferrer" className="h-full flex">
                     <Card className="h-full overflow-hidden group w-full hover:shadow-xl transition-shadow duration-300">
-                    <CardHeader className="p-0">
-                        <div className="relative h-48 w-full">
-                        <Image
-                            src={accommodation.imageUrl}
-                            alt={accommodation.description}
-                            fill
-                            className="object-cover transition-transform duration-300 group-hover:scale-105"
-                            data-ai-hint={accommodation.imageHint}
-                        />
-                        </div>
-                    </CardHeader>
-                    <CardContent className="p-4">
+                    <CardContent className="p-6">
                         <CardTitle className="text-xl font-headline mb-2">
                         {data.title}
                         </CardTitle>
