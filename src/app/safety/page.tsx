@@ -1,5 +1,43 @@
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { AlertTriangle } from 'lucide-react';
+import { Alert, AlertTitle, AlertDescription as UiAlertDescription } from "@/components/ui/alert";
+
+
+type AlertMessage = {
+  title: string;
+  description: string;
+  location: string;
+  severity: 'high' | 'medium' | 'low';
+};
+
+const dummyAlerts: AlertMessage[] = [
+    {
+        title: "Heavy Rainfall Warning",
+        description: "Heavy rainfall is expected in the next 24 hours. Avoid travel to hilly areas and be cautious of landslides.",
+        location: "Munnar",
+        severity: "high"
+    },
+    {
+        title: "High Tide Alert",
+        description: "High tides are expected this afternoon. Please stay away from the beaches and coastal areas.",
+        location: "Kochi",
+        severity: "medium"
+    },
+    {
+        title: "Traffic Congestion",
+        description: "Major traffic delays reported on NH66 towards Alappuzha due to a local festival procession.",
+        location: "Alappuzha",
+        severity: "low"
+    }
+];
+
+const getSeverityColor = (severity: AlertMessage['severity']) => {
+    switch (severity) {
+        case 'high': return 'border-red-500/50 bg-red-500/10 text-red-500';
+        case 'medium': return 'border-yellow-500/50 bg-yellow-500/10 text-yellow-500';
+        case 'low': return 'border-blue-500/50 bg-blue-500/10 text-blue-500';
+    }
+};
 
 export default function SafetyPage() {
   return (
@@ -13,9 +51,19 @@ export default function SafetyPage() {
         </CardHeader>
       </Card>
       
+      <div className="space-y-4">
+        {dummyAlerts.map((alert, index) => (
+          <Alert key={index} className={getSeverityColor(alert.severity)}>
+            <AlertTriangle className="h-4 w-4" />
+            <AlertTitle className="font-headline">{alert.title} - {alert.location}</AlertTitle>
+            <UiAlertDescription>
+              {alert.description}
+            </UiAlertDescription>
+          </Alert>
+        ))}
+      </div>
+
       <div className="text-center py-16 px-4">
-        <AlertTriangle className="mx-auto h-16 w-16 text-muted-foreground mb-4" />
-        <h2 className="text-2xl font-headline font-semibold mb-2">Emergency Alert System Coming Soon</h2>
         <p className="text-muted-foreground max-w-md mx-auto">We are working to integrate with the Kerala Disaster Management and Police APIs to provide you with live alerts and emergency contacts.</p>
       </div>
     </div>
