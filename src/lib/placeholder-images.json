@@ -71,6 +71,12 @@
       "description": "A collage of festival and event images from Kerala.",
       "imageUrl": "https://picsum.photos/seed/601/600/400",
       "imageHint": "cultural festival"
+    },
+    {
+        "id": "user-profile",
+        "description": "A smiling person's profile picture.",
+        "imageUrl": "https://picsum.photos/seed/701/200/200",
+        "imageHint": "profile picture"
     }
   ]
 }

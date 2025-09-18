@@ -1,0 +1,149 @@
+"use client";
+
+import { useForm } from 'react-hook-form';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { z } from 'zod';
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
+import { Button } from '@/components/ui/button';
+import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage, FormDescription } from '@/components/ui/form';
+import { Input } from '@/components/ui/input';
+import { Switch } from '@/components/ui/switch';
+import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
+import { toast } from '@/hooks/use-toast';
+import { Separator } from '@/components/ui/separator';
+
+const profileFormSchema = z.object({
+  name: z.string().min(2, 'Name must be at least 2 characters.'),
+  email: z.string().email('Please enter a valid email address.'),
+});
+
+type ProfileFormValues = z.infer<typeof profileFormSchema>;
+
+export default function SettingsPage() {
+  const profileForm = useForm<ProfileFormValues>({
+    resolver: zodResolver(profileFormSchema),
+    defaultValues: {
+      name: 'Alex Doe',
+      email: 'alex.doe@example.com',
+    },
+  });
+
+  function onProfileSubmit(data: ProfileFormValues) {
+    toast({
+      title: 'Profile Updated',
+      description: 'Your profile information has been saved.',
+    });
+  }
+  
+  function onThemeChange(value: string) {
+     toast({
+      title: 'Theme Changed',
+      description: `Theme set to ${value}.`,
+    });
+  }
+
+  return (
+    <div className="p-4 md:p-8 space-y-8">
+      <div>
+        <h1 className="text-3xl font-bold font-headline">Settings</h1>
+        <p className="text-muted-foreground">Manage your account and app preferences.</p>
+      </div>
+      
+      <Card>
+        <CardHeader>
+          <CardTitle>Profile Information</CardTitle>
+          <CardDescription>Update your personal details here.</CardDescription>
+        </CardHeader>
+        <CardContent>
+          <Form {...profileForm}>
+            <form onSubmit={profileForm.handleSubmit(onProfileSubmit)} className="space-y-6">
+              <FormField
+                control={profileForm.control}
+                name="name"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Full Name</FormLabel>
+                    <FormControl>
+                      <Input placeholder="Your Name" {...field} />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+              <FormField
+                control={profileForm.control}
+                name="email"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Email Address</FormLabel>
+                    <FormControl>
+                      <Input type="email" placeholder="your@email.com" {...field} />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+               <FormItem>
+                <FormLabel>Profile Picture</FormLabel>
+                <FormControl>
+                    <Input type="file" />
+                </FormControl>
+                <FormDescription>Upload a new profile image (PNG, JPG).</FormDescription>
+              </FormItem>
+              <Button type="submit">Save Changes</Button>
+            </form>
+          </Form>
+        </CardContent>
+      </Card>
+
+      <Card>
+        <CardHeader>
+          <CardTitle>Theme</CardTitle>
+          <CardDescription>Customize the look and feel of the app.</CardDescription>
+        </CardHeader>
+        <CardContent>
+            <RadioGroup defaultValue="light" onValueChange={onThemeChange}>
+                <div className="flex items-center space-x-2">
+                    <RadioGroupItem value="light" id="light" />
+                    <Label htmlFor="light">Light</Label>
+                </div>
+                <div className="flex items-center space-x-2">
+                    <RadioGroupItem value="dark" id="dark" />
+                    <Label htmlFor="dark">Dark</Label>
+                </div>
+            </RadioGroup>
+        </CardContent>
+      </Card>
+      
+      <Card>
+        <CardHeader>
+          <CardTitle>Notifications</CardTitle>
+          <CardDescription>Manage how you receive alerts from us.</CardDescription>
+        </CardHeader>
+        <CardContent className="space-y-4">
+            <div className="flex items-center justify-between p-2 rounded-md border">
+                <div>
+                    <FormLabel>Push Notifications</FormLabel>
+                    <FormDescription>Receive real-time alerts on your device.</FormDescription>
+                </div>
+                <Switch />
+            </div>
+             <div className="flex items-center justify-between p-2 rounded-md border">
+                <div>
+                    <FormLabel>Email Notifications</FormLabel>
+                    <FormDescription>Get important updates in your inbox.</FormDescription>
+                </div>
+                <Switch defaultChecked />
+            </div>
+             <div className="flex items-center justify-between p-2 rounded-md border">
+                <div>
+                    <FormLabel>Promotional Offers</FormLabel>
+                    <FormDescription>Receive news about special deals.</FormDescription>
+                </div>
+                <Switch />
+            </div>
+        </CardContent>
+      </Card>
+    </div>
+  );
+}

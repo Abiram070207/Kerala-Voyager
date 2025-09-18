@@ -3,7 +3,7 @@
 import React from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Home, Map, Utensils, Hotel, Train, AlertTriangle, Newspaper, MessageSquare } from 'lucide-react';
+import { Home, Map, Utensils, Hotel, Train, AlertTriangle, Newspaper, User, Settings } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { useIsMobile } from '@/hooks/use-mobile';
 import { Logo } from '@/components/icons';
@@ -20,6 +20,11 @@ const navItems = [
   { href: '/news', label: 'News', icon: Newspaper },
   { href: '/safety', label: 'Safety', icon: AlertTriangle },
 ];
+
+const secondaryNavItems = [
+    { href: '/profile', label: 'Profile', icon: User },
+    { href: '/settings', label: 'Settings', icon: Settings },
+]
 
 export function AppLayout({ children }: { children: React.ReactNode }) {
   const isMobile = useIsMobile();
@@ -49,13 +54,30 @@ function DesktopSidebar() {
           <span className="font-headline text-xl font-bold text-foreground">Kerala Voyager</span>
         </Link>
       </div>
-      <nav className="flex-grow p-4">
+      <nav className="flex-grow p-4 space-y-4">
         <ul className="space-y-2">
           {navItems.map((item) => (
             <li key={item.href}>
               <Button
                 asChild
                 variant={pathname === item.href ? 'default' : 'ghost'}
+                className="w-full justify-start"
+              >
+                <Link href={item.href}>
+                  <item.icon className="mr-2 h-5 w-5" />
+                  {item.label}
+                </Link>
+              </Button>
+            </li>
+          ))}
+        </ul>
+        <Separator />
+         <ul className="space-y-2">
+          {secondaryNavItems.map((item) => (
+            <li key={item.href}>
+              <Button
+                asChild
+                variant={pathname.startsWith(item.href) ? 'secondary' : 'ghost'}
                 className="w-full justify-start"
               >
                 <Link href={item.href}>
@@ -77,14 +99,15 @@ function DesktopSidebar() {
 
 function MobileNav() {
   const pathname = usePathname();
+  const allNavItems = [...navItems, ...secondaryNavItems];
 
   return (
-    <nav className="fixed bottom-0 left-0 right-0 h-16 bg-gray-900 shadow-[0_-2px_10px_rgba(0,0,0,0.1)] z-40 flex justify-around items-center rounded-t-2xl">
-      {navItems.slice(0, 5).map((item) => ( // Show first 5 for space
+    <nav className="fixed bottom-0 left-0 right-0 h-16 bg-card border-t shadow-[0_-2px_10px_rgba(0,0,0,0.1)] z-40 flex justify-around items-center">
+      {navItems.slice(0, 5).map((item) => ( 
         <Link href={item.href} key={item.href}
           className={cn(
-            "flex flex-col items-center justify-center text-gray-400 transition-colors w-1/5",
-            pathname === item.href ? 'text-primary' : 'hover:text-white'
+            "flex flex-col items-center justify-center text-muted-foreground transition-colors w-1/5",
+            pathname === item.href ? 'text-primary' : 'hover:text-foreground'
           )}
         >
           <div className="relative">
