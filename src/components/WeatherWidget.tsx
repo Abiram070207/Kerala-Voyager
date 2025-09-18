@@ -1,9 +1,11 @@
+
 "use client";
 
 import React, { useState, useEffect } from 'react';
 import { Sun, Cloud, CloudRain, CloudSnow, Wind } from 'lucide-react';
 import { Card, CardContent } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
+import { getWidgetWeather } from '@/ai/flows/ai-weather-widget';
 
 const weatherIcons: { [key: string]: React.ReactNode } = {
   'Clear': <Sun className="h-6 w-6 text-accent" />,
@@ -19,16 +21,21 @@ export function WeatherWidget() {
 
   useEffect(() => {
     const fetchWeather = async () => {
-      // In a real app, you would use navigator.geolocation and a weather API
-      // For now, we simulate a fetch
       setLoading(true);
-      await new Promise(resolve => setTimeout(resolve, 1500));
-      setWeather({
-        temp: 28,
-        city: 'Kochi',
-        description: 'Clear',
-      });
-      setLoading(false);
+      try {
+        const result = await getWidgetWeather();
+        setWeather(result);
+      } catch (error) {
+        console.error("Failed to fetch weather", error);
+        // Set a default/fallback weather on error
+        setWeather({
+          temp: 28,
+          city: 'Kochi',
+          description: 'Clear',
+        });
+      } finally {
+        setLoading(false);
+      }
     };
 
     fetchWeather();
