@@ -1,3 +1,4 @@
+
 "use client";
 
 import React, { useState } from 'react';
@@ -80,7 +81,7 @@ export function AlertsWidget() {
                         <div className="flex justify-between items-center">
                             <div>
                                 <CardTitle className="text-lg font-headline">{contact.service}</CardTitle>
-                                <p className="text-2xl font-bold text-destructive">{contact.number}</p>
+                                <p className="text-2xl font-bold text-destructive dark:text-accent">{contact.number}</p>
                             </div>
                             <Button asChild>
                                 <a href={`tel:${contact.number}`}>Call Now</a>
