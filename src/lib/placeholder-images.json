@@ -1,33 +1,34 @@
+
 {
   "placeholderImages": [
     {
       "id": "kerala-backwaters",
       "description": "A traditional houseboat glides through the serene backwaters of Kerala, surrounded by lush palm trees.",
-      "imageUrl": "https://picsum.photos/seed/111/600/400",
+      "imageUrl": "https://picsum.photos/seed/1/600/400",
       "imageHint": "kerala backwaters"
     },
     {
       "id": "munnar-tea-gardens",
       "description": "Expansive, vibrant green tea plantations covering rolling hills in Munnar.",
-      "imageUrl": "https://picsum.photos/seed/112/600/400",
+      "imageUrl": "https://picsum.photos/seed/2/600/400",
       "imageHint": "tea plantation"
     },
     {
       "id": "fort-kochi",
       "description": "Iconic Chinese fishing nets silhouetted against a colorful sunset sky in Fort Kochi.",
-      "imageUrl": "https://picsum.photos/seed/113/600/400",
+      "imageUrl": "https://picsum.photos/seed/3/600/400",
       "imageHint": "chinese fishing"
     },
     {
       "id": "thekkady",
       "description": "An elephant walking near a lake in the Periyar National Park, Thekkady.",
-      "imageUrl": "https://picsum.photos/seed/114/600/400",
+      "imageUrl": "https://picsum.photos/seed/4/600/400",
       "imageHint": "elephant wildlife"
     },
     {
       "id": "marari-beach",
       "description": "A pristine sandy beach with coconut trees and a calm blue sea at Marari Beach.",
-      "imageUrl": "https://picsum.photos/seed/115/600/400",
+      "imageUrl": "https://picsum.photos/seed/5/600/400",
       "imageHint": "beach sunset"
     },
     {
@@ -73,10 +74,40 @@
       "imageHint": "cultural festival"
     },
     {
-        "id": "user-profile",
-        "description": "A smiling person's profile picture.",
-        "imageUrl": "https://picsum.photos/seed/701/200/200",
-        "imageHint": "profile picture"
+      "id": "user-profile",
+      "description": "A smiling person's profile picture.",
+      "imageUrl": "https://picsum.photos/seed/701/200/200",
+      "imageHint": "profile picture"
+    },
+    {
+      "id": "luxury-resort-kumarakom",
+      "description": "A stunning view of a luxury lakeside resort with an infinity pool.",
+      "imageUrl": "https://picsum.photos/seed/211/600/400",
+      "imageHint": "luxury resort"
+    },
+    {
+      "id": "heritage-hotel-fort-kochi",
+      "description": "A beautifully restored colonial building, now a boutique heritage hotel.",
+      "imageUrl": "https://picsum.photos/seed/212/600/400",
+      "imageHint": "heritage building"
+    },
+    {
+      "id": "treehouse-resort-wayanad",
+      "description": "A rustic and adventurous treehouse stay nestled in the dense forest.",
+      "imageUrl": "https://picsum.photos/seed/213/600/400",
+      "imageHint": "forest treehouse"
+    },
+    {
+      "id": "ayurvedic-retreat-varkala",
+      "description": "A serene wellness retreat focused on traditional Ayurvedic treatments.",
+      "imageUrl": "https://picsum.photos/seed/214/600/400",
+      "imageHint": "wellness spa"
+    },
+    {
+      "id": "budget-hostel-munnar",
+      "description": "A vibrant and friendly backpacker's hostel with views of the tea hills.",
+      "imageUrl": "https://picsum.photos/seed/215/600/400",
+      "imageHint": "hostel interior"
     }
   ]
 }
