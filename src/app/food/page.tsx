@@ -214,7 +214,7 @@ export default function FoodPage() {
                         initial={{ opacity: 0 }}
                         animate={{ opacity: 1 }}
                         transition={{ duration: 0.5 }}
-                        className="prose prose-sm max-w-none"
+                        className="prose prose-sm max-w-none prose-p:text-foreground prose-li:text-foreground prose-strong:text-foreground prose-headings:text-foreground"
                     >
                         {formatRecipe(currentRecipe)}
                     </motion.div>
