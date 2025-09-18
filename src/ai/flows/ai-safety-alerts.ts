@@ -11,7 +11,7 @@
 import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
 
-export const SafetyAlertSchema = z.object({
+const SafetyAlertSchema = z.object({
     title: z.string().describe('The title of the safety alert.'),
     description: z.string().describe('A detailed description of the alert.'),
     location: z.string().describe('The specific location or district the alert applies to (e.g., Munnar, Kochi, Thekkady, Wayanad, etc.).'),
