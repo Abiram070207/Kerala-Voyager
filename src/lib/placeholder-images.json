@@ -146,6 +146,12 @@
       "imageHint": "canal village"
     },
     {
+      "id": "kerala-tourist-map",
+      "description": "A tourist map of Kerala highlighting major attractions.",
+      "imageUrl": "https://imgs.search.brave.com/5W_y8_g8B5gJ2A2e_1oR9z2f6y3z3F9h4Z4b3D9t1vA/rs:fit:860:0:0/g:ce/aHR0cHM6Ly90NC5m/dGNkbi5uZXQvanBn/LzA0LzAzLzI5LzQz/LzM2MF9GXzQwMzI5/NDM1NV9hOUNsZ09L/MGlhTGRyZVFwTjEz/VHF4b2JlSklwZDBx/eS5qcGc",
+      "imageHint": "kerala map"
+    },
+    {
       "id": "hotel-generic",
       "description": "A modern and luxurious hotel room with a view of the ocean.",
       "imageUrl": "https://picsum.photos/seed/201/600/400",

@@ -1,9 +1,10 @@
+
 "use client";
 
 import React from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Home, Map, Utensils, Hotel, Train, AlertTriangle, Newspaper, User, Settings, Wand2 } from 'lucide-react';
+import { Home, Map as MapIcon, Utensils, Hotel, Train, AlertTriangle, Newspaper, User, Settings, Wand2 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { useIsMobile } from '@/hooks/use-mobile';
 import { Logo } from '@/components/icons';
@@ -13,10 +14,11 @@ import { ChatWidget } from '@/components/ChatWidget';
 
 const navItems = [
   { href: '/', label: 'Home', icon: Home },
-  { href: '/attractions', label: 'Attractions', icon: Map },
+  { href: '/attractions', label: 'Attractions', icon: MapIcon },
   { href: '/accommodation', label: 'Stay', icon: Hotel },
   { href: '/transport', label: 'Transport', icon: Train },
   { href: '/food', label: 'Food', icon: Utensils },
+  { href: '/map', label: 'Map', icon: MapIcon },
   { href: '/trip-advisor', label: 'Trip Advisor', icon: Wand2 },
   { href: '/news', label: 'News', icon: Newspaper },
   { href: '/safety', label: 'Safety', icon: AlertTriangle },
@@ -100,11 +102,17 @@ function DesktopSidebar() {
 
 function MobileNav() {
   const pathname = usePathname();
-  const allNavItems = [...navItems, ...secondaryNavItems];
+  const mobileNavItems = [
+    { href: '/', label: 'Home', icon: Home },
+    { href: '/attractions', label: 'Places', icon: MapIcon },
+    { href: '/map', label: 'Map', icon: MapIcon },
+    { href: '/trip-advisor', label: 'Advisor', icon: Wand2 },
+    { href: '/profile', label: 'Profile', icon: User },
+  ]
 
   return (
     <nav className="fixed bottom-0 left-0 right-0 h-16 bg-card border-t shadow-[0_-2px_10px_rgba(0,0,0,0.1)] z-40 flex justify-around items-center">
-      {navItems.slice(0, 5).map((item) => ( 
+      {mobileNavItems.map((item) => ( 
         <Link href={item.href} key={item.href}
           className={cn(
             "flex flex-col items-center justify-center text-muted-foreground transition-colors w-1/5",
