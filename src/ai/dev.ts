@@ -1,6 +1,8 @@
+
 import { config } from 'dotenv';
 config();
 
 import '@/ai/flows/ai-travel-assistant.ts';
 import '@/ai/flows/ai-itinerary-tool.ts';
 import '@/ai/flows/context-aware-ai-assistant.ts';
+import '@/ai/flows/ai-recipe-generator.ts';

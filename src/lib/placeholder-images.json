@@ -62,6 +62,48 @@
       "imageHint": "indian food"
     },
     {
+      "id": "puttu-kadala",
+      "description": "Steamed cylinders of ground rice layered with coconut, served with black chickpea curry.",
+      "imageUrl": "https://picsum.photos/seed/411/600/400",
+      "imageHint": "kerala food"
+    },
+    {
+      "id": "appam-stew",
+      "description": "Lacy, soft-centered rice pancakes served with a fragrant vegetable or meat stew.",
+      "imageUrl": "https://picsum.photos/seed/412/600/400",
+      "imageHint": "breakfast dish"
+    },
+    {
+      "id": "kerala-sadya",
+      "description": "A grand vegetarian feast served on a banana leaf with over 20 different items.",
+      "imageUrl": "https://picsum.photos/seed/413/600/400",
+      "imageHint": "traditional feast"
+    },
+    {
+      "id": "malabar-biryani",
+      "description": "A flavorful and aromatic layered rice and meat dish, a specialty of the Malabar region.",
+      "imageUrl": "https://picsum.photos/seed/414/600/400",
+      "imageHint": "biryani rice"
+    },
+    {
+      "id": "karimeen-pollichathu",
+      "description": "Pearl spot fish marinated in spices, wrapped in a banana leaf and steamed to perfection.",
+      "imageUrl": "https://picsum.photos/seed/415/600/400",
+      "imageHint": "fish fry"
+    },
+    {
+      "id": "swiggy",
+      "description": "Get your favorite food delivered to your doorstep with Swiggy.",
+      "imageUrl": "https://picsum.photos/seed/421/600/400",
+      "imageHint": "food delivery"
+    },
+    {
+      "id": "zomato",
+      "description": "Discover new restaurants and order online with Zomato.",
+      "imageUrl": "https://picsum.photos/seed/422/600/400",
+      "imageHint": "restaurant app"
+    },
+    {
       "id": "disaster-alert",
       "description": "A weather map showing a storm approaching the coastline.",
       "imageUrl": "https://picsum.photos/seed/501/600/400",
