@@ -107,7 +107,7 @@ export default function TransportPage() {
                     control={form.control}
                     name="date"
                     render={({ field }) => (
-                      <FormItem className="flex flex-col">
+                      <FormItem>
                         <FormLabel>Date</FormLabel>
                         <Popover>
                             <PopoverTrigger asChild>
@@ -115,7 +115,7 @@ export default function TransportPage() {
                                 <Button
                                     variant={"outline"}
                                     className={cn(
-                                    "pl-3 text-left font-normal",
+                                    "pl-3 text-left font-normal w-full",
                                     !field.value && "text-muted-foreground"
                                     )}
                                 >
