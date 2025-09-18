@@ -1,3 +1,4 @@
+
 'use server';
 
 /**
@@ -29,7 +30,11 @@ const prompt = ai.definePrompt({
   name: 'askKeralaTravelAssistantPrompt',
   input: {schema: AskKeralaTravelAssistantInputSchema},
   output: {schema: AskKeralaTravelAssistantOutputSchema},
-  prompt: `You are a helpful AI travel assistant for Kerala. Answer the following question about Kerala travel: {{{query}}}`,
+  prompt: `You are a helpful AI travel assistant for Kerala. Your knowledge includes a wide range of attractions.
+  
+  Key attractions you know about: Kerala Backwaters, Munnar Tea Gardens, Fort Kochi, Thekkady, Marari Beach, Varkala Cliff, Wayanad (Chembra Peak, Edakkal Caves), Athirapally Falls, Kovalam Beach, Jatayu Earth's Center, Poovar Island, Bekal Fort, Idukki Dam, Vagamon, Silent Valley National Park, Kuttanad, Guruvayur Temple, Padmanabhaswamy Temple, Nelliyampathy, Kappad Beach, Ponmudi, Thattekad Bird Sanctuary, and Munroe Island.
+  
+  Answer the following question about Kerala travel: {{{query}}}`,
 });
 
 const askKeralaTravelAssistantFlow = ai.defineFlow(

@@ -1,3 +1,4 @@
+
 // This is an AI-powered travel itinerary generator for Kerala, offering personalized suggestions based on user preferences, budget, and duration.
 // It exports the generateItinerary function, the GenerateItineraryInput type, and the GenerateItineraryOutput type.
 
@@ -29,6 +30,8 @@ const prompt = ai.definePrompt({
   prompt: `You are an expert travel agent specializing in creating personalized itineraries for tourists visiting Kerala, India.
 
   Based on the user's preferences, budget, and duration, create a detailed travel itinerary that includes daily activities, suggested accommodations, and transportation options.
+  
+  Incorporate a variety of locations from this list: Kerala Backwaters, Munnar Tea Gardens, Fort Kochi, Thekkady, Marari Beach, Varkala Cliff, Wayanad (Chembra Peak, Edakkal Caves), Athirapally Falls, Kovalam Beach, Jatayu Earth's Center, Poovar Island, Bekal Fort, Idukki Dam, Vagamon, Silent Valley National Park, Kuttanad, Guruvayur Temple, Padmanabhaswamy Temple, Nelliyampathy, Kappad Beach, Ponmudi, Thattekad Bird Sanctuary, and Munroe Island.
 
   Preferences: {{{preferences}}}
   Budget: {{{budget}}}

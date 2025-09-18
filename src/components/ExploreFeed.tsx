@@ -1,3 +1,4 @@
+
 import React from 'react';
 import Image from 'next/image';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
@@ -13,6 +14,11 @@ const attractionsToShow = [
   'fort-kochi',
   'thekkady',
   'marari-beach',
+  'varkala-cliff',
+  'wayanad-chembra-peak',
+  'athirapally-falls',
+  'jatayu-earth-center',
+  'bekal-fort',
 ];
 
 export function ExploreFeed() {

@@ -1,3 +1,4 @@
+
 "use client";
 
 import Image from 'next/image';
@@ -12,6 +13,25 @@ const attractionsToShow = [
   'fort-kochi',
   'thekkady',
   'marari-beach',
+  'varkala-cliff',
+  'wayanad-chembra-peak',
+  'athirapally-falls',
+  'kovalam-beach',
+  'jatayu-earth-center',
+  'poovar-island',
+  'bekal-fort',
+  'idukki-dam',
+  'vagamon',
+  'edakkal-caves',
+  'silent-valley-national-park',
+  'kuttanad',
+  'guruvayur-temple',
+  'padmanabhaswamy-temple',
+  'nelliyampathy',
+  'kappad-beach',
+  'ponmudi',
+  'thattekad-bird-sanctuary',
+  'munroe-island'
 ];
 
 export default function AttractionsPage() {

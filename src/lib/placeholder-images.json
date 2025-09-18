@@ -32,6 +32,120 @@
       "imageHint": "beach sunset"
     },
     {
+      "id": "varkala-cliff",
+      "description": "Dramatic cliffs overlooking the Arabian Sea, with steps leading down to the beach.",
+      "imageUrl": "https://picsum.photos/seed/15/600/400",
+      "imageHint": "coastal cliff"
+    },
+    {
+      "id": "wayanad-chembra-peak",
+      "description": "A heart-shaped lake on the way to the top of Chembra Peak in Wayanad.",
+      "imageUrl": "https://picsum.photos/seed/16/600/400",
+      "imageHint": "mountain lake"
+    },
+    {
+      "id": "athirapally-falls",
+      "description": "The majestic Athirapally waterfall, often called the 'Niagara of India'.",
+      "imageUrl": "https://picsum.photos/seed/17/600/400",
+      "imageHint": "large waterfall"
+    },
+    {
+      "id": "kovalam-beach",
+      "description": "The crescent-shaped beaches of Kovalam, bustling with activity.",
+      "imageUrl": "https://picsum.photos/seed/18/600/400",
+      "imageHint": "beach resort"
+    },
+    {
+      "id": "jatayu-earth-center",
+      "description": "The world's largest bird sculpture, representing the mythical Jatayu.",
+      "imageUrl": "https://picsum.photos/seed/19/600/400",
+      "imageHint": "giant sculpture"
+    },
+    {
+      "id": "poovar-island",
+      "description": "A rare confluence of a lake, river, sea, and beach at Poovar Island.",
+      "imageUrl": "https://picsum.photos/seed/20/600/400",
+      "imageHint": "island estuary"
+    },
+    {
+      "id": "bekal-fort",
+      "description": "A massive, well-preserved fort offering stunning views of the Arabian Sea.",
+      "imageUrl": "https://picsum.photos/seed/21/600/400",
+      "imageHint": "historic fort"
+    },
+    {
+      "id": "idukki-dam",
+      "description": "An impressive arch dam across the Periyar River, nestled between two granite hills.",
+      "imageUrl": "https://picsum.photos/seed/22/600/400",
+      "imageHint": "arch dam"
+    },
+    {
+      "id": "vagamon",
+      "description": "Rolling green meadows and pine forests creating a picturesque landscape in Vagamon.",
+      "imageUrl": "https://picsum.photos/seed/23/600/400",
+      "imageHint": "green meadows"
+    },
+    {
+      "id": "edakkal-caves",
+      "description": "Ancient petroglyphs inside natural caves, dating back to the Neolithic age.",
+      "imageUrl": "https://picsum.photos/seed/24/600/400",
+      "imageHint": "ancient cave"
+    },
+    {
+      "id": "silent-valley-national-park",
+      "description": "A pristine and undisturbed tropical evergreen forest teeming with biodiversity.",
+      "imageUrl": "https://picsum.photos/seed/25/600/400",
+      "imageHint": "rainforest jungle"
+    },
+    {
+      "id": "kuttanad",
+      "description": "Lush green paddy fields below sea level, crisscrossed by canals.",
+      "imageUrl": "https://picsum.photos/seed/26/600/400",
+      "imageHint": "paddy fields"
+    },
+    {
+      "id": "guruvayur-temple",
+      "description": "One of the most important and sacred Hindu pilgrimage centers in Kerala.",
+      "imageUrl": "https://picsum.photos/seed/27/600/400",
+      "imageHint": "hindu temple"
+    },
+    {
+      "id": "padmanabhaswamy-temple",
+      "description": "A magnificent temple in Trivandrum known for its intricate architecture and immense wealth.",
+      "imageUrl": "https://picsum.photos/seed/28/600/400",
+      "imageHint": "ancient temple"
+    },
+    {
+      "id": "nelliyampathy",
+      "description": "Misty hills with orange farms, tea gardens, and viewpoints in the Palakkad district.",
+      "imageUrl": "https://picsum.photos/seed/29/600/400",
+      "imageHint": "hill station"
+    },
+    {
+      "id": "kappad-beach",
+      "description": "The historic beach where Vasco da Gama is said to have first landed in India.",
+      "imageUrl": "https://picsum.photos/seed/30/600/400",
+      "imageHint": "historic beach"
+    },
+    {
+      "id": "ponmudi",
+      "description": "A beautiful hill station near Trivandrum with winding roads and misty peaks.",
+      "imageUrl": "https://picsum.photos/seed/31/600/400",
+      "imageHint": "misty mountains"
+    },
+    {
+      "id": "thattekad-bird-sanctuary",
+      "description": "A rich jungle habitat home to hundreds of species of rare and endemic birds.",
+      "imageUrl": "https://picsum.photos/seed/32/600/400",
+      "imageHint": "exotic bird"
+    },
+    {
+      "id": "munroe-island",
+      "description": "A hidden gem in the backwaters, known for its narrow canals and village life.",
+      "imageUrl": "https://picsum.photos/seed/33/600/400",
+      "imageHint": "canal village"
+    },
+    {
       "id": "hotel-generic",
       "description": "A modern and luxurious hotel room with a view of the ocean.",
       "imageUrl": "https://picsum.photos/seed/201/600/400",
@@ -92,6 +206,18 @@
       "imageHint": "fish fry"
     },
     {
+      "id": "ela-sadya",
+      "description": "A smaller, but equally delicious version of the grand Sadya, perfect for any day.",
+      "imageUrl": "https://picsum.photos/seed/416/600/400",
+      "imageHint": "banana leaf meal"
+    },
+    {
+      "id": "idiyappam-egg-curry",
+      "description": "String hoppers made of rice flour, served with a spicy and savory egg curry.",
+      "imageUrl": "https://picsum.photos/seed/417/600/400",
+      "imageHint": "noodle breakfast"
+    },
+    {
       "id": "swiggy",
       "description": "Get your favorite food delivered to your doorstep with Swiggy.",
       "imageUrl": "https://picsum.photos/seed/421/600/400",
@@ -150,6 +276,18 @@
       "description": "A vibrant and friendly backpacker's hostel with views of the tea hills.",
       "imageUrl": "https://picsum.photos/seed/215/600/400",
       "imageHint": "hostel interior"
+    },
+    {
+      "id": "beach-villa-kovalam",
+      "description": "A private villa with direct access to the beautiful sands of Kovalam beach.",
+      "imageUrl": "https://picsum.photos/seed/216/600/400",
+      "imageHint": "beach house"
+    },
+    {
+      "id": "jungle-lodge-thekkady",
+      "description": "An eco-friendly lodge on the periphery of the Periyar Tiger Reserve.",
+      "imageUrl": "https://picsum.photos/seed/217/600/400",
+      "imageHint": "jungle lodge"
     },
     {
       "id": "uber-kerala",

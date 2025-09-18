@@ -13,6 +13,8 @@ const accommodationToShow = [
   'treehouse-resort-wayanad',
   'ayurvedic-retreat-varkala',
   'budget-hostel-munnar',
+  'beach-villa-kovalam',
+  'jungle-lodge-thekkady',
 ];
 
 const accommodationData = [
@@ -40,6 +42,16 @@ const accommodationData = [
         id: 'budget-hostel-munnar',
         title: "Budget Hostel in Munnar",
         bookingLink: 'https://www.hostelworld.com/hostels/Munnar/India'
+    },
+    {
+        id: 'beach-villa-kovalam',
+        title: "Beach Villa in Kovalam",
+        bookingLink: 'https://www.airbnb.co.in/kovalam-india/s/homes'
+    },
+    {
+        id: 'jungle-lodge-thekkady',
+        title: "Jungle Lodge in Thekkady",
+        bookingLink: 'https://www.booking.com/thekkady-hotels/tag/jungle-lodges.html'
     }
 ]
 

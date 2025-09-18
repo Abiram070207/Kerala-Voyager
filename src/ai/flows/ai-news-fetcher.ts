@@ -1,3 +1,4 @@
+
 'use server';
 /**
  * @fileOverview An AI-powered news fetcher for Kerala travel.
@@ -32,6 +33,7 @@ const prompt = ai.definePrompt({
 
   Your task is to find and provide a summary of the top 5 most recent and relevant news articles for tourists planning to visit Kerala.
   Focus on topics like new attractions, travel advisories, weather warnings, major events or festivals, and changes in transport services.
+  You can include news related to any of these locations: Kerala Backwaters, Munnar, Fort Kochi, Thekkady, Varkala, Wayanad, Athirapally, Kovalam, Bekal, Vagamon, etc.
 
   For each article, provide:
   - A clear and concise title.

@@ -26,7 +26,9 @@ const famousFoodsToShow = [
   'appam-stew',
   'kerala-sadya',
   'malabar-biryani',
-  'karimeen-pollichathu'
+  'karimeen-pollichathu',
+  'ela-sadya',
+  'idiyappam-egg-curry'
 ];
 
 const deliveryPlatformsToShow = [
@@ -45,6 +47,8 @@ const foodData: { [key: string]: { name: string } } = {
     'kerala-sadya': { name: 'Kerala Sadya' },
     'malabar-biryani': { name: 'Malabar Biryani' },
     'karimeen-pollichathu': { name: 'Karimeen Pollichathu' },
+    'ela-sadya': { name: 'Ela Sadya'},
+    'idiyappam-egg-curry': { name: 'Idiyappam & Egg Curry' },
 };
 
 
