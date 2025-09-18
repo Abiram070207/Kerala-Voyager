@@ -3,7 +3,7 @@
 import React from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Home, Map, Utensils, Hotel, Train, AlertTriangle, Newspaper, User, Settings } from 'lucide-react';
+import { Home, Map, Utensils, Hotel, Train, AlertTriangle, Newspaper, User, Settings, Wallet } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { useIsMobile } from '@/hooks/use-mobile';
 import { Logo } from '@/components/icons';
@@ -17,6 +17,7 @@ const navItems = [
   { href: '/accommodation', label: 'Stay', icon: Hotel },
   { href: '/transport', label: 'Transport', icon: Train },
   { href: '/food', label: 'Food', icon: Utensils },
+  { href: '/planner', label: 'Planner', icon: Wallet },
   { href: '/news', label: 'News', icon: Newspaper },
   { href: '/safety', label: 'Safety', icon: AlertTriangle },
 ];
